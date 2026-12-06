@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOOD SPORT | Luxury Sports Store</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --gold:#d5b46a;
+ --gold2:#f3dda0;
+ --black:#080808;
+ --panel:#151515;
+ --muted:#999;
+}
+*{box-sizing:border-box}
+body{
+ background:var(--black);
+ color:#fff;
+ font-family:'Vazirmatn',sans-serif;
+ margin:0;
+}
+a{text-decoration:none}
+.gold{color:var(--gold)}
+.navbar{
+ background:rgba(8,8,8,.96);
+ border-bottom:1px solid #30291c;
+ padding:17px 0;
+}
+.logo{
+ color:var(--gold);
+ font-size:26px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:white}
+.nav-link{color:#ddd!important;font-size:14px;margin:0 10px}
+.nav-link:hover{color:var(--gold)!important}
+.gold-btn{
+ background:linear-gradient(120deg,#a98236,#f1d58e,#b38a40);
+ color:#090909;
+ border:0;
+ padding:12px 23px;
+ border-radius:4px;
+ font-weight:800;
+ transition:.3s;
+}
+.gold-btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.outline-btn{
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:11px 22px;
+ border-radius:4px;
+}
+.outline-btn:hover{background:var(--gold);color:#000}
+.hero{
+ min-height:610px;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),
+ url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:620px}
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:12px;
+ font-weight:800;
+}
+.hero h1{
+ font-size:clamp(44px,7vw,83px);
+ font-weight:900;
+ line-height:1.35;
+ margin:20px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#c6c6c6;line-height:2;font-size:16px}
+.section{padding:85px 0}
+.section-heading{
+ font-size:31px;
+ font-weight:900;
+ margin-bottom:12px;
+}
+.section-heading span{color:var(--gold)}
+.subheading{color:var(--muted);font-size:14px;margin-bottom:35px}
+.category{
+ height:240px;
+ border:1px solid #30291c;
+ position:relative;
+ overflow:hidden;
+ display:block;
+ background:#161616;
+}
+.category img{
+ width:100%;height:100%;object-fit:cover;
+ opacity:.65;transition:.5s;
+}
+.category:hover img{transform:scale(1.08);opacity:.9}
+.category h4{
+ position:absolute;bottom:18px;right:20px;
+ font-size:19px;font-weight:800;color:white;
+}
+.product{
+ background:var(--panel);
+ border:1px solid #29241a;
+ height:100%;
+ transition:.3s;
+}
+.product:hover{transform:translateY(-7px);border-color:var(--gold)}
+.product img{width:100%;height:230px;object-fit:cover}
+.product-body{padding:19px}
+.product h5{font-size:16px;font-weight:700}
+.product p{font-size:12px;color:var(--muted)}
+.price{color:var(--gold);font-size:18px;font-weight:900;margin:15px 0}
+.product button{width:100%}
+.offer{
+ background:linear-gradient(110deg,#241e12,#111);
+ border:1px solid #79602f;
+ padding:55px 35px;
+}
+.offer h2{font-weight:900;font-size:35px}
+.offer p{color:#bbb;line-height:2}
+.benefit{
+ background:#141414;
+ border:1px solid #30291c;
+ padding:25px 12px;
+ text-align:center;
+ height:100%;
+}
+.benefit .symbol{font-size:30px;color:var(--gold);margin-bottom:10px}
+.benefit h6{font-weight:800}
+.benefit p{font-size:12px;color:#999;margin:0}
+footer{background:#050505;border-top:1px solid #30291c;padding:45px 0 20px}
+footer p,footer a{color:#888;font-size:13px}
+footer a:hover{color:var(--gold)}
+.footer-title{font-weight:800;margin-bottom:18px}
+.copyright{border-top:1px solid #28231b;padding-top:20px;margin-top:30px;text-align:center;color:#777;font-size:12px}
+.cart-panel{
+ position:fixed;inset:0;background:#000a;z-index:2000;
+ display:none;justify-content:flex-end;
+}
+.cart-panel.open{display:flex}
+.cart-content{
+ width:min(440px,100%);height:100%;overflow:auto;
+ background:#111;padding:25px;border-right:1px solid #493b21;
+}
+.cart-header{display:flex;justify-content:space-between;align-items:center}
+.close-btn{background:none;border:0;color:white;font-size:28px}
+.cart-item{
+ display:flex;gap:12px;align-items:center;
+ border-bottom:1px solid #30291c;padding:15px 0;
+}
+.cart-item img{width:75px;height:75px;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info strong{font-size:14px}
+.cart-item-info small{color:var(--gold)}
+.qty button{
+ width:28px;height:28px;background:#282116;
+ color:var(--gold);border:1px solid #66502b;
+}
+.qty span{padding:0 9px}
+.cart-total{
+ border-top:1px solid #66502b;padding-top:18px;margin-top:20px;
+ display:flex;justify-content:space-between;font-weight:800;
+}
+.form-control{
+ background:#1b1b1b;color:white;border:1px solid #50452d;
+ padding:12px;
+}
+.form-control:focus{background:#1b1b1b;color:white;border-color:var(--gold);box-shadow:none}
+.form-control::placeholder{color:#888}
+#toast{
+ position:fixed;bottom:25px;left:25px;z-index:3000;
+ background:var(--gold);color:#080808;padding:13px 20px;
+ display:none;font-weight:800;border-radius:4px;
+}
+@media(max-width:768px){
+ .hero{min-height:500px}
+ .hero h1{font-size:46px}
+ .section{padding:60px 0}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+ <div class="container">
+  <a class="logo" href="#">JOOD <span>SPORT.</span></a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+   <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="menu">
+   <ul class="navbar-nav mx-auto">
+    <li><a class="nav-link" href="#">خانه</a></li>
+    <li><a class="nav-link" href="#categories">دسته‌بندی</a></li>
+    <li><a class="nav-link" href="#products">محصولات</a></li>
+    <li><a class="nav-link" href="#about">درباره ما</a></li>
+   </ul>
+   <button class="gold-btn" onclick="openCart()">
+    🛒 سبد خرید (<span id="cartCount">0</span>)
+   </button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">WELCOME TO THE PREMIUM WORLD</div>
+   <h1>قدرت را<br><span>زندگی کن.</span></h1>
+   <p>تجهیزات ورزشی خاص برای کسانی که به کیفیت، استایل و عملکرد اهمیت می‌دهند.</p>
+   <a href="#products" class="gold-btn d-inline-block mt-3">مشاهده کالکشن ←</a>
+  </div>
+ </div>
+</header>
+
+<section class="section" id="categories">
+ <div class="container">
+  <h2 class="section-heading">کالکشن <span>محصولات</span></h2>
+  <p class="subheading">برای هر هدف، یک انتخاب حرفه‌ای.</p>
+  <div class="row g-4">
+   <div class="col-md-3 col-6">
+    <a class="category" href="#products">
+     <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80">
+     <h4>کفش ورزشی</h4>
+    </a>
+   </div>
+   <div class="col-md-3 col-6">
+    <a class="category" href="#products">
+     <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80">
+     <h4>بدنسازی</h4>
+    </a>
+   </div>
+   <div class="col-md-3 col-6">
+    <a class="category" href="#products">
+     <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80">
+     <h4>پوشاک ورزشی</h4>
+    </a>
+   </div>
+   <div class="col-md-3 col-6">
+    <a class="category" href="#products">
+     <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80">
+     <h4>تجهیزات تمرین</h4>
+    </a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section pt-0" id="products">
+ <div class="container">
+  <h2 class="section-heading">منتخب <span>JOOD SPORT</span></h2>
+  <p class="subheading">محصولات برگزیده مجموعه ما</p>
+
+  <div class="row g-4" id="productList"></div>
+ </div>
+</section>
+
+<section class="container mb-5">
+ <div class="offer">
+  <div class="row align-items-center">
+   <div class="col-md-8">
+    <div class="eyebrow">YOUR NEXT LEVEL STARTS HERE</div>
+    <h2 class="mt-3">بهترین نسخه خودت باش.</h2>
+    <p>انتخاب‌های حرفه‌ای، کیفیت ماندگار و تجربه‌ای متفاوت از خرید ورزشی.</p>
+    <a href="#products" class="gold-btn d-inline-block mt-2">خرید محصولات</a>
+   </div>
+   <div class="col-md-4 text-center">
+    <div style="font-size:110px">🏆</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section pt-4" id="about">
+ <div class="container">
+  <div class="row g-3">
+   <div class="col-md-4">
+    <div class="benefit"><div class="symbol">✦</div><h6>کیفیت برتر</h6><p>انتخاب دقیق محصولات ورزشی</p></div>
+   </div>
+   <div class="col-md-4">
+    <div class="benefit"><div class="symbol">↗</div><h6>ارسال سفارش</h6><p>آماده‌سازی و پیگیری سفارش</p></div>
+   </div>
+   <div class="col-md-4">
+    <div class="benefit"><div class="symbol">◇</div><h6>پشتیبانی</h6><p>همراهی در انتخاب محصول</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="row g-4">
+   <div class="col-md-6">
+    <div class="logo">JOOD <span>SPORT.</span></div>
+    <p class="mt-3">فراتر از ورزش؛ یک سبک زندگی.</p>
+   </div>
+   <div class="col-md-3">
+    <h6 class="footer-title">دسترسی سریع</h6>
+    <p><a href="#products">محصولات</a></p>
+    <p><a href="#categories">دسته‌بندی‌ها</a></p>
+   </div>
+   <div class="col-md-3">
+    <h6 class="footer-title">ارتباط با ما</h6>
+    <p>Instagram: @joodsport</p>
+    <p>شماره تماس: به‌زودی</p>
+   </div>
+  </div>
+  <div class="copyright">© 2026 JOOD SPORT. All Rights Reserved.</div>
+ </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-panel" id="cartPanel" onclick="outsideClose(event)">
+ <div class="cart-content">
+  <div class="cart-header">
+   <h4 class="gold">سبد خرید شما</h4>
+   <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+   <span>مبلغ کل:</span>
+   <span class="gold" id="totalPrice">۰ تومان</span>
+  </div>
+  <button class="gold-btn w-100 mt-4" onclick="checkout()">ادامه و ثبت سفارش</button>
+  <p class="text-secondary mt-3" style="font-size:11px">ثبت سفارش در این نسخه نمایشی است و پرداخت واقعی انجام نمی‌شود.</p>
+ </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="cart-panel" id="checkoutPanel">
+ <div class="cart-content">
+  <div class="cart-header">
+   <h4 class="gold">ثبت سفارش</h4>
+   <button class="close-btn" onclick="closeCheckout()">×</button>
+  </div>
+  <form id="checkoutForm" class="mt-4">
+   <label class="mb-2">نام و نام خانوادگی</label>
+   <input class="form-control mb-3" required placeholder="نام شما">
+   <label class="mb-2">شماره تماس</label>
+   <input class="form-control mb-3" required type="tel" placeholder="شماره موبایل">
+   <label class="mb-2">آدرس کامل</label>
+   <textarea class="form-control mb-3" required rows="4" placeholder="آدرس تحویل سفارش"></textarea>
+   <button class="gold-btn w-100" type="submit">ثبت آزمایشی سفارش</button>
+  </form>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const products = [
+ {id:1,name:"کفش رانینگ اسپرت",price:2450000,category:"کفش ورزشی",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"دمبل حرفه‌ای",price:890000,category:"بدنسازی",image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"لباس ورزشی",price:1250000,category:"پوشاک",image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"مت تمرینی",price:650000,category:"تجهیزات",image:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"کفش تمرین",price:1890000,category:"کفش ورزشی",image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"تجهیزات فیتنس",price:980000,category:"بدنسازی",image:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=700&q=80"},
+ {id:7,name:"لباس تمرینی",price:1100000,category:"پوشاک",image:"https://images.unsplash.com/photo-1506629905607-d9b1d5e9f4b4?auto=format&fit=crop&w=700&q=80"},
+ {id:8,name:"لوازم یوگا",price:720000,category:"تجهیزات",image:"https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=700&q=80"}
+];
+
+let cart = JSON.parse(localStorage.getItem("joodCart") || "{}");
+
+const formatPrice = n => new Intl.NumberFormat("fa-IR").format(n) + " تومان";
+
+function renderProducts(){
+ document.getElementById("productList").innerHTML = products.map(p=>`
+  <div class="col-lg-3 col-md-6">
+   <div class="product">
+    <img src="${p.image}" alt="${p.name}">
+    <div class="product-body">
+     <p>${p.category}</p>
+     <h5>${p.name}</h5>
+     <div class="price">${formatPrice(p.price)}</div>
+     <button class="outline-btn" onclick="addToCart(${p.id})">افزودن به سبد +</button>
+    </div>
+   </div>
+  </div>
+ `).join("");
+}
+
+function saveCart(){
+ localStorage.setItem("joodCart",JSON.stringify(cart));
+ renderCart();
+}
+
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ saveCart();
+ showToast("محصول به سبد خرید اضافه شد");
+}
+
+function changeQty(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0) delete cart[id];
+ saveCart();
+}
+
+function removeItem(id){
+ delete cart[id];
+ saveCart();
+}
+
+function renderCart(){
+ let count=0,total=0;
+ let html="";
+ Object.entries(cart).forEach(([id,qty])=>{
+  const p=products.find(x=>x.id===Number(id));
+  if(!p)return;
+  count+=qty;
+  total+=p.price*qty;
+  html+=`
+   <div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div class="cart-item-info">
+     <strong>${p.name}</strong><br>
+     <small>${formatPrice(p.price)}</small>
+     <div class="qty mt-2">
+      <button onclick="changeQty(${p.id},-1)">−</button>
+      <span>${qty}</span>
+      <button onclick="changeQty(${p.id},1)">+</button>
+      <button onclick="removeItem(${p.id})" style="margin-right:8px;color:#ff7777">×</button>
+     </div>
+    </div>
+   </div>`;
+ });
+ document.getElementById("cartItems").innerHTML=html||'<p class="text-secondary mt-4">سبد خرید شما خالی است.</p>';
+ document.getElementById("cartCount").textContent=new Intl.NumberFormat("fa-IR").format(count);
+ document.getElementById("totalPrice").textContent=formatPrice(total);
+}
+
+function openCart(){document.getElementById("cartPanel").classList.add("open")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
+function outsideClose(e){if(e.target.id==="cartPanel")closeCart()}
+
+function checkout(){
+ if(Object.keys(cart).length===0){showToast("سبد خرید خالی است");return}
+ closeCart();
+ document.getElementById("checkoutPanel").classList.add("open");
+}
+function closeCheckout(){document.getElementById("checkoutPanel").classList.remove("open")}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("سفارش آزمایشی شما ثبت شد. برای فروش واقعی باید سیستم سفارش به سرور متصل شود.");
+ cart={};
+ saveCart();
+ this.reset();
+ closeCheckout();
+});
+
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.style.display="block";
+ setTimeout(()=>t.style.display="none",2200);
+}
+
+renderProducts();
+renderCart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
